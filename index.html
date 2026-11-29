@@ -57,12 +57,12 @@
     padding:120px 0 90px;
     border-bottom:1px solid var(--line);
   }
+  /* campo in alto a destra, accanto al nome: non arriva mai a tagline, chip e bottoni */
   .hero .pitch{
     position:absolute;
-    inset:auto -10% -30% auto;
-    right:-8%;
-    bottom:-25%;
-    width:min(720px,80vw);
+    top:90px;
+    right:max(24px, calc((100vw - var(--maxw)) / 2 + 24px));
+    width:min(440px,34vw);
     opacity:.16;
     pointer-events:none;
     z-index:0;
@@ -150,6 +150,7 @@
   }
   .lead{max-width:680px;color:var(--text);font-size:1.12rem;}
   .lead .hl{color:var(--yellow);font-weight:600;}
+  .lead + .lead{margin-top:18px;}
 
   /* ---------- CREDENTIALS ---------- */
   .creds{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
@@ -192,7 +193,7 @@
   .doclist a:first-child{border-top:0;padding-top:0;}
   .doclist a:last-child{padding-bottom:0;}
   .doclist .dt{display:block;font-family:"Space Mono",monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
-  .doclist .dl{display:block;color:var(--yellow);font-size:.95rem;border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .15s ease;}
+  .doclist .dl{display:inline;font-family:"Space Mono",monospace;font-size:.8rem;line-height:1.5;color:var(--yellow);border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .15s ease;}
   .doclist a:hover .dl{border-color:var(--yellow);}
   .doclist a .arw{display:inline-block;transition:transform .15s ease;}
   .doclist a:hover .arw{transform:translateX(3px);}
@@ -224,6 +225,7 @@
     .skills{grid-template-columns:1fr;}
     .contact .grid{grid-template-columns:1fr;}
     .hero{padding:90px 0 70px;}
+    .hero .pitch{display:none;}
   }
   @media (prefers-reduced-motion:reduce){
     *{scroll-behavior:auto!important;}
@@ -280,9 +282,15 @@
       <p class="eyebrow">Chi sono</p>
       <h2>Dai dati alle decisioni</h2>
       <p class="lead">
-        Sono un Match &amp; Data Analyst con una formazione in Statistica all&rsquo;Universit&agrave; di Firenze e i percorsi SICS e FIGC alle spalle.
-        Da agosto 2026 lavoro come <span class="hl">Match Analyst dell&rsquo;Empoli U17</span> (Campionato Nazionale Serie A), dove preparo i video di studio delle partite e degli avversari, supporto le sedute di allenamento e realizzo report tattici di squadra e individuali.
+        Sono un Match &amp; Data Analyst laureato in Statistica all&rsquo;Universit&agrave; di Firenze.
+        Il mio percorso negli studi calcistici &egrave; iniziato a inizio 2024 con il <span class="hl">corso SICS Football Data Analyst</span>, ed &egrave; proseguito con il SICS Football Data Scientist e con il corso FIGC Match Analyst a Coverciano.
+      </p>
+      <p class="lead">
+        Il percorso concreto sul campo &egrave; iniziato ad agosto 2025 in <span class="hl">Serie D</span>, come Match &amp; Data Analyst del Camaiore Calcio.
+        Da agosto 2026 sono <span class="hl">Match Analyst dell&rsquo;Empoli U17</span> (Campionato Nazionale Serie A), dove preparo i video di studio delle partite e degli avversari, supporto le sedute di allenamento e realizzo report tattici di squadra e individuali.
         In parallelo sto frequentando il <span class="hl">corso Osservatore FIGC</span> a Coverciano.
+      </p>
+      <p class="lead">
         Mi muovo tra lettura tattica, valutazione dei giocatori e dati, con l&rsquo;obiettivo di fare da collegamento tra area dati, scouting e match analysis.
         Il mio approccio parte sempre dallo stesso principio: i dati contano solo quando diventano un supporto fondamentale alle decisioni, ma non sono la base di queste decisioni.
         Per questo costruisco report chiari, video tattici e strumenti solo dopo avere un&rsquo;idea chiara di dove voglio arrivare con questi dati, sia sul campo che fuori.
@@ -382,11 +390,11 @@
           <div class="doclist">
             <a href="https://youtu.be/njKuR1ZJiYQ" target="_blank" rel="noopener" onclick="gc('video-napoli')">
               <span class="dt">Set. 2025</span>
-              <span class="dl">Napoli &middot; analisi video <span class="arw">&rarr;</span></span>
+              <span class="dl">Napoli &middot; analisi video&nbsp;<span class="arw">&rarr;</span></span>
             </a>
             <a href="https://youtu.be/1OmzWEa0ONQ" target="_blank" rel="noopener" onclick="gc('video-siena')">
               <span class="dt">Stag. 2025-26</span>
-              <span class="dl">Siena (Bellazzini) &middot; analisi video <span class="arw">&rarr;</span></span>
+              <span class="dl">Siena (Bellazzini) &middot; analisi video&nbsp;<span class="arw">&rarr;</span></span>
             </a>
           </div>
         </article>
@@ -396,10 +404,16 @@
           <p class="cat">Reportistica</p>
           <h3>Report avversari &amp; scouting</h3>
           <p>Report di preparazione delle partite e di analisi della propria squadra: punti di forza e debolezze, palle inattive, giocatori chiave e tendenze, con dati e immagini a supporto delle scelte tecniche.</p>
-          <p class="cardmeta">Set. 2025</p>
-          <div class="tags"><span class="tag">Report</span><span class="tag">xG &amp; pass network</span><span class="tag">Heatmap</span></div>
-          <div class="links">
-            <a href="RELAZIONE%20NAPOLI%202025-26%20FIGC%20FRISOLI.pdf" target="_blank" rel="noopener" onclick="gc('pdf-relazione-napoli')">Relazione avversario &middot; Napoli <span class="arw">&rarr;</span></a>
+          <div class="tags"><span class="tag">Report</span><span class="tag">Scouting</span><span class="tag">xG &amp; pass network</span><span class="tag">Heatmap</span></div>
+          <div class="doclist">
+            <a href="Esercitazione%20Osservatore%20FIGC%20-%20Lukeba%20e%20Sano%20-%20Frisoli.pdf" target="_blank" rel="noopener" onclick="gc('pdf-osservatore-lukeba-sano')">
+              <span class="dt">Nov. 2026</span>
+              <span class="dl">Report Scouting Atalanta &middot; Lukeba &amp; Sano (RB Leipzig &amp; PSV)&nbsp;<span class="arw">&rarr;</span></span>
+            </a>
+            <a href="RELAZIONE%20NAPOLI%202025-26%20FIGC%20FRISOLI.pdf" target="_blank" rel="noopener" onclick="gc('pdf-relazione-napoli')">
+              <span class="dt">Set. 2025</span>
+              <span class="dl">Relazione avversario &middot; Napoli&nbsp;<span class="arw">&rarr;</span></span>
+            </a>
           </div>
         </article>
 
@@ -422,29 +436,25 @@
           <p>Tesine ed elaborati prodotti nel mio percorso di formazione, tra analisi tattica di squadra, previsioni e proposte di mercato data-driven.</p>
           <div class="tags"><span class="tag">Tesi</span><span class="tag">Analisi tattica</span><span class="tag">Scouting</span></div>
           <div class="doclist">
-            <a href="Esercitazione%20Osservatore%20FIGC%20-%20Lukeba%20e%20Sano%20-%20Frisoli.pdf" target="_blank" rel="noopener" onclick="gc('pdf-osservatore-lukeba-sano')">
-              <span class="dt">Nov. 2026</span>
-              <span class="dl">Report di osservazione individuale &middot; Lukeba (RB Leipzig) e Sano (PSV) per l&rsquo;Atalanta &middot; Esercitazione corso Osservatore FIGC <span class="arw">&rarr;</span></span>
-            </a>
             <a href="Frisoli%20Romeo%20A._WC2026_Goal-xG_Perch%C3%A8_%C3%A8_il_primo_mondiale_positivo.pdf" target="_blank" rel="noopener" onclick="gc('pdf-wc2026-xg')">
               <span class="dt">Lug. 2026</span>
-              <span class="dl">Mondiale 2026 &mdash; Surplus Gol-xG: perch&eacute; &egrave; il primo Mondiale positivo &middot; Tesina analisi calcistica <span class="arw">&rarr;</span></span>
+              <span class="dl">Mondiale 2026 &mdash; Surplus Gol-xG: perch&eacute; &egrave; il primo Mondiale positivo &middot; Tesina analisi calcistica&nbsp;<span class="arw">&rarr;</span></span>
             </a>
             <a href="Frisoli%20Romeo%20A.%20-%20Il%20Dodicesimo%20Uomo%20-%20Tesina%20M.A.%202025%20Coverciano.pdf" target="_blank" rel="noopener" onclick="gc('pdf-tesi-figc')">
               <span class="dt">Ago. 2025</span>
-              <span class="dl">Il Dodicesimo Uomo &middot; L&rsquo;importanza dei cambi nel calcio moderno &middot; Tesi FIGC Match Analyst <span class="arw">&rarr;</span></span>
+              <span class="dl">Il Dodicesimo Uomo &middot; L&rsquo;importanza dei cambi nel calcio moderno &middot; Tesi FIGC Match Analyst&nbsp;<span class="arw">&rarr;</span></span>
             </a>
             <a href="Pisa-da-Inzaghi-a-Gilardino--Analisi%20Frisoli.pdf" target="_blank" rel="noopener" onclick="gc('pdf-pisa')">
               <span class="dt">Lug. 2025</span>
-              <span class="dl">Pisa: da Inzaghi a Gilardino &mdash; Cosa cambia? <span class="arw">&rarr;</span></span>
+              <span class="dl">Pisa: da Inzaghi a Gilardino &mdash; Cosa cambia?&nbsp;<span class="arw">&rarr;</span></span>
             </a>
             <a href="Proposte%20di%20rinforzo%20NottinghamForest%20-%20RomeoFrisoli.pdf" target="_blank" rel="noopener" onclick="gc('pdf-nottingham')">
               <span class="dt">Feb. 2025</span>
-              <span class="dl">Nottingham Forest &middot; Proposte di rinforzo <span class="arw">&rarr;</span></span>
+              <span class="dl">Nottingham Forest &middot; Proposte di rinforzo&nbsp;<span class="arw">&rarr;</span></span>
             </a>
             <a href="Previsione%20tecnico-tattica-italia2024-Spalletti%20--Frisoli.pdf" target="_blank" rel="noopener" onclick="gc('pdf-italia2024')">
               <span class="dt">Mag. 2024</span>
-              <span class="dl">Italia 2024 &mdash; Previsione Europeo &middot; Tesi SICS Data Scientist <span class="arw">&rarr;</span></span>
+              <span class="dl">Italia 2024 &mdash; Previsione Europeo &middot; Tesi SICS Data Scientist&nbsp;<span class="arw">&rarr;</span></span>
             </a>
           </div>
         </article>
