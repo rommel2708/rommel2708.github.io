@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Romeo Frisoli &mdash; Match &amp; Data Analyst</title>
-<meta name="description" content="Portfolio di Romeo Alessandro Frisoli, Match &amp; Data Analyst: analisi video, report avversari, scouting e strumenti data-driven per lo staff tecnico." />
+<meta name="description" content="Portfolio di Romeo Alessandro Frisoli, Match Analyst Empoli U17 e Data Analyst: analisi video, report avversari, scouting, data recruitment e strumenti data-driven per lo staff tecnico." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -121,6 +121,25 @@
   .btn-primary:hover{background:#ffdc4d;}
   .btn-ghost:hover{border-color:var(--blue);color:var(--blue);}
 
+  /* ---------- CV PICKER ---------- */
+  .cv-pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;}
+  .cv-pick .lbl{font-family:"Space Mono",monospace;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px;}
+  .cv-pick .lang{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:"Space Mono",monospace;font-size:.8rem;letter-spacing:.04em;
+    padding:10px 16px;border-radius:8px;
+    border:1px solid var(--yellow);color:var(--yellow);
+    transition:transform .18s ease,background .18s ease,color .18s ease;
+  }
+  .cv-pick .lang b{font-weight:700;}
+  .cv-pick .lang:hover{background:var(--yellow);color:var(--navy-900);transform:translateY(-2px);}
+
+  /* ---------- EXPERIENCE ---------- */
+  .xp .cred{justify-content:flex-start;}
+  .xp .cred .k{margin-bottom:18px;}
+  .xp .cred.now{border-color:var(--blue);}
+  .xp .cred p.d{margin:14px 0 0;color:var(--muted);font-size:.95rem;line-height:1.55;}
+
   /* ---------- SECTIONS ---------- */
   .section{padding:86px 0;border-bottom:1px solid var(--line);}
   .section h2{
@@ -185,7 +204,7 @@
   .chip{border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:.9rem;color:var(--text);}
 
   /* ---------- CONTACT ---------- */
-  .contact .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .contact .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
   .contact a, .contact .item{background:var(--navy-850);padding:28px 26px;display:block;transition:background .18s ease;}
   .contact a:hover{background:var(--navy-800);}
   .contact .k{font-family:"Space Mono",monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:0 0 10px;}
@@ -235,15 +254,22 @@
       <p class="tagline">Trasformo partite e dati in <b>insight operativi</b> per lo staff tecnico: analisi video, report sugli avversari e strumenti di scouting.</p>
 
       <div class="meta-row">
-        <span>Serie D &middot; Camaiore Calcio</span>
+        <span>Match Analyst &middot; Empoli U17</span>
+        <span>FIGC Osservatore &middot; in corso</span>
         <span>Statistica &middot; 104/110</span>
         <span>SICS &middot; FIGC Match Analyst</span>
       </div>
 
       <div class="cta-row">
         <a class="btn btn-primary" href="mailto:rommel.frix@gmail.com" onclick="gc('cta-email')">Scrivimi <span class="arw">&rarr;</span></a>
-        <a class="btn btn-ghost" href="CVFootball%20Romeo%20Alessandro%20Frisoli%20%28Giugno%202026%29.pdf" download="CV_Romeo_Frisoli.pdf" onclick="gc('download-cv')">Scarica il CV <span class="arw">&rarr;</span></a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/romeo-frisoli-74b0432a4/" target="_blank" rel="noopener" onclick="gc('linkedin')">LinkedIn <span class="arw">&rarr;</span></a>
+      </div>
+
+      <div class="cv-pick" id="cv">
+        <span class="lbl">Scarica il CV</span>
+        <a class="lang" href="CV%20Romeo%20Frisoli%20-%20IT%20%28Dic%202026%29.pdf" download="CV_Romeo_Frisoli_IT.pdf" onclick="gc('download-cv-it')"><b>IT</b> Italiano</a>
+        <a class="lang" href="CV%20Romeo%20Frisoli%20-%20EN%20%28Dec%202026%29.pdf" download="CV_Romeo_Frisoli_EN.pdf" onclick="gc('download-cv-en')"><b>EN</b> English</a>
+        <a class="lang" href="CV%20Romeo%20Frisoli%20-%20ES%20%28Dic%202026%29.pdf" download="CV_Romeo_Frisoli_ES.pdf" onclick="gc('download-cv-es')"><b>ES</b> Espa&ntilde;ol</a>
       </div>
     </div>
   </header>
@@ -255,10 +281,42 @@
       <h2>Dai dati alle decisioni</h2>
       <p class="lead">
         Sono un Match &amp; Data Analyst con una formazione in Statistica all&rsquo;Universit&agrave; di Firenze e i percorsi SICS e FIGC alle spalle.
-        Attualmente lavoro al <span class="hl">Camaiore Calcio</span> in Serie D, dove curo l&rsquo;analisi video, la statistica delle gare e i report settimanali.
+        Da agosto 2026 lavoro come <span class="hl">Match Analyst dell&rsquo;Empoli U17</span> (Campionato Nazionale Serie A), dove preparo i video di studio delle partite e degli avversari, supporto le sedute di allenamento e realizzo report tattici di squadra e individuali.
+        In parallelo sto frequentando il <span class="hl">corso Osservatore FIGC</span> a Coverciano.
+        Mi muovo tra lettura tattica, valutazione dei giocatori e dati, con l&rsquo;obiettivo di fare da collegamento tra area dati, scouting e match analysis.
         Il mio approccio parte sempre dallo stesso principio: i dati contano solo quando diventano un supporto fondamentale alle decisioni, ma non sono la base di queste decisioni.
         Per questo costruisco report chiari, video tattici e strumenti solo dopo avere un&rsquo;idea chiara di dove voglio arrivare con questi dati, sia sul campo che fuori.
       </p>
+    </div>
+  </section>
+
+  <!-- ================= ESPERIENZE ================= -->
+  <section class="section xp" id="esperienze">
+    <div class="wrap reveal">
+      <p class="eyebrow">Esperienze</p>
+      <h2>Sul campo</h2>
+      <div class="creds">
+        <div class="cred now">
+          <p class="k">Ago. 2026 &rarr; oggi</p>
+          <ul>
+            <li><span class="t acc">Match Analyst</span><span class="m">Empoli FC &middot; U17 Serie A Nazionale, Gir. C &middot; Mister Tonelli L. &amp; Alessi D.</span></li>
+          </ul>
+          <p class="d">Video settimanali di Match Studio, Team Studio, palle inattive, allenamenti e personalizzati; supporto attivo alle sedute; report tattici di squadra e individuali sulle nostre partite.</p>
+        </div>
+        <div class="cred">
+          <p class="k">Giu. &ndash; Lug. 2026</p>
+          <ul>
+            <li><span class="t acc">Assistente Tecnico</span><span class="m">Real Madrid Camp (Lomellina) &middot; Mister Scappini G.</span></li>
+          </ul>
+        </div>
+        <div class="cred">
+          <p class="k">Ago. 2025 &rarr; Mag. 2026</p>
+          <ul>
+            <li><span class="t acc">Match &amp; Data Analyst</span><span class="m">Camaiore Calcio ASD &middot; Serie D Gir. E</span></li>
+          </ul>
+          <p class="d">Analisi video tattica e statistica delle partite e del campionato; video analisi e report settimanali su avversari e giocatori chiave; analisi e comparazioni dei giocatori.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -278,6 +336,7 @@
         <div class="cred">
           <p class="k">Certificazioni</p>
           <ul>
+            <li><span class="t">FIGC &mdash; Osservatore</span><span class="m"><b>In corso</b> &middot; Coverciano &middot; esame Dic. 2026</span></li>
             <li><span class="t">FIGC &mdash; Match Analyst</span><span class="m"><b>102/110</b> &middot; Ott. 2025</span></li>
             <li><span class="t">SICS &mdash; Football Data Analyst</span><span class="m"><b>37/50</b> &middot; Mar. 2023</span></li>
             <li><span class="t">SICS &mdash; Football Data Scientist</span><span class="m"><b>62/100</b> &middot; Lug. 2023</span></li>
@@ -363,6 +422,10 @@
           <p>Tesine ed elaborati prodotti nel mio percorso di formazione, tra analisi tattica di squadra, previsioni e proposte di mercato data-driven.</p>
           <div class="tags"><span class="tag">Tesi</span><span class="tag">Analisi tattica</span><span class="tag">Scouting</span></div>
           <div class="doclist">
+            <a href="Esercitazione%20Osservatore%20FIGC%20-%20Lukeba%20e%20Sano%20-%20Frisoli.pdf" target="_blank" rel="noopener" onclick="gc('pdf-osservatore-lukeba-sano')">
+              <span class="dt">Nov. 2026</span>
+              <span class="dl">Report di osservazione individuale &middot; Lukeba (RB Leipzig) e Sano (PSV) per l&rsquo;Atalanta &middot; Esercitazione corso Osservatore FIGC <span class="arw">&rarr;</span></span>
+            </a>
             <a href="Frisoli%20Romeo%20A._WC2026_Goal-xG_Perch%C3%A8_%C3%A8_il_primo_mondiale_positivo.pdf" target="_blank" rel="noopener" onclick="gc('pdf-wc2026-xg')">
               <span class="dt">Lug. 2026</span>
               <span class="dl">Mondiale 2026 &mdash; Surplus Gol-xG: perch&eacute; &egrave; il primo Mondiale positivo &middot; Tesina analisi calcistica <span class="arw">&rarr;</span></span>
@@ -402,11 +465,11 @@
         </div>
         <div class="skillgroup">
           <p class="k">Video &amp; report</p>
-          <div class="chips"><span class="chip">VideoMatch</span><span class="chip">Youcoach</span><span class="chip">Presenter</span><span class="chip">Tableau</span><span class="chip">Canva</span></div>
+          <div class="chips"><span class="chip">VideoMatch</span><span class="chip">Youcoach</span><span class="chip">Presenter</span><span class="chip">BePro</span><span class="chip">Tableau</span><span class="chip">Canva</span></div>
         </div>
         <div class="skillgroup">
           <p class="k">Aree</p>
-          <div class="chips"><span class="chip">Match analysis</span><span class="chip">Analisi avversari</span><span class="chip">Scouting</span><span class="chip">Data viz</span><span class="chip">Modelli predittivi</span></div>
+          <div class="chips"><span class="chip">Match analysis</span><span class="chip">Analisi avversari</span><span class="chip">Scouting</span><span class="chip">Data Recruitment</span><span class="chip">Data viz</span><span class="chip">Modelli predittivi</span></div>
         </div>
       </div>
     </div>
@@ -421,7 +484,6 @@
         <a href="mailto:rommel.frix@gmail.com" onclick="gc('contact-email')"><p class="k">Email</p><p class="v">rommel.frix@gmail.com</p></a>
         <a href="tel:+393935962232" onclick="gc('contact-phone')"><p class="k">Telefono</p><p class="v">+39 393 5962232</p></a>
         <a href="https://www.linkedin.com/in/romeo-frisoli-74b0432a4/" target="_blank" rel="noopener" onclick="gc('contact-linkedin')"><p class="k">LinkedIn</p><p class="v">/in/romeo-frisoli</p></a>
-        <a href="CVFootball%20Romeo%20Alessandro%20Frisoli%20%28Giugno%202026%29.pdf" download="CV_Romeo_Frisoli.pdf" onclick="gc('download-cv')"><p class="k">CV</p><p class="v">Scarica il PDF &rarr;</p></a>
       </div>
     </div>
   </section>
